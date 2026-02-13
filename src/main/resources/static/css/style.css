@@ -1,0 +1,258 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================================
+   BODY & BACKGROUND
+================================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2, #6a11cb);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animated background */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ================================
+   NAVBAR
+================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    color: #fff;
+    z-index: 1000;
+}
+
+.nav-left {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-right a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-right a:hover {
+    color: #00e5ff;
+}
+
+.logout-btn {
+    background: #ff1744;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(14px);
+    padding: 35px;
+    border-radius: 18px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 0.7s ease;
+    margin-top: 80px;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   HEADINGS
+================================ */
+h2 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+/* ================================
+   INPUTS & FORMS
+================================ */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+button, .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #00e5ff, #1de9b6);
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #1de9b6, #00e5ff);
+}
+
+/* ================================
+   BUTTON RIPPLE EFFECT
+================================ */
+.ripple {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(15);
+        opacity: 0;
+    }
+}
+
+/* ================================
+   BALANCE DISPLAY
+================================ */
+.balance-box {
+    margin: 25px 0;
+    color: #fff;
+    font-size: 22px;
+}
+
+#balance {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* ================================
+   GREEN / RED GLOW (JS CONTROLLED)
+================================ */
+.green-glow {
+    color: #00c853;
+    text-shadow: 0 0 15px rgba(0, 200, 83, 0.9);
+    transition: 0.3s;
+}
+
+.red-glow {
+    color: #d50000;
+    text-shadow: 0 0 15px rgba(213, 0, 0, 0.9);
+    transition: 0.3s;
+}
+
+/* ================================
+   DASHBOARD LINKS
+================================ */
+.card-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.card-links a {
+    width: 48%;
+    padding: 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.card-links a:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* ================================
+   ERROR MESSAGE
+================================ */
+.error {
+    color: #ff1744;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.green-glow {
+    color: #00ff88;
+    animation: glowGreen 1.5s ease-in-out;
+}
+
+.red-glow {
+    color: #ff4d4d;
+    animation: glowRed 1.5s ease-in-out;
+}
+
+@keyframes glowGreen {
+    0% { text-shadow: 0 0 5px #00ff88; }
+    50% { text-shadow: 0 0 20px #00ff88; }
+    100% { text-shadow: 0 0 5px #00ff88; }
+}
+
+@keyframes glowRed {
+    0% { text-shadow: 0 0 5px #ff4d4d; }
+    50% { text-shadow: 0 0 20px #ff4d4d; }
+    100% { text-shadow: 0 0 5px #ff4d4d; }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 450px) {
+    .container {
+        width: 90%;
+    }
+
+    .card-links {
+        flex-direction: column;
+    }
+
+    .card-links a {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
