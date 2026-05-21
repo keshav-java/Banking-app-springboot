@@ -28,8 +28,7 @@ public class UserService {
         user.setBalance(0);
         userRepository.save(user);
     }
-
-    // ✅ ADD THIS METHOD (FIXES YOUR ERROR)
+    // UPDATE
     public void update(User user) {
         userRepository.save(user);
     }

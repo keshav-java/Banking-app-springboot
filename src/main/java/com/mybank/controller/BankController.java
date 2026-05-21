@@ -1,22 +1,19 @@
 package com.mybank.controller;
 
+import com.mybank.model.User;
+import com.mybank.service.TransactionService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import com.mybank.model.*;
-import com.mybank.repository.TransactionRepository;
-import com.mybank.service.UserService;
 
 @Controller
 public class BankController {
 
-    private final UserService userService;
-    private final TransactionRepository txRepo;
+    private final TransactionService transactionService;
 
-    public BankController(UserService userService, TransactionRepository txRepo) {
-        this.userService = userService;
-        this.txRepo = txRepo;
+    public BankController(TransactionService transactionService) {
+        this.transactionService = transactionService;
     }
 
     // SHOW DEPOSIT PAGE (GET)
@@ -28,24 +25,15 @@ public class BankController {
         return "deposit";
     }
 
-    //  HANDLE DEPOSIT (POST)
+    // HANDLE DEPOSIT (POST)
     @PostMapping("/deposit")
-    public String deposit(@RequestParam double amount, HttpSession session) {
+    public String deposit(@RequestParam double amount, HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/";
         }
 
-        user.setBalance(user.getBalance() + amount);
-
-        Transaction tx = new Transaction();
-        tx.setType("Deposit");
-        tx.setAmount(amount);
-        tx.setUserId(user.getId());
-
-        txRepo.save(tx);
-        userService.update(user);
-
+        transactionService.deposit(user, amount);
         return "redirect:/dashboard?type=deposit";
     }
 
@@ -58,23 +46,20 @@ public class BankController {
         return "withdraw";
     }
 
-    //  HANDLE WITHDRAW (POST)
+    // HANDLE WITHDRAW (POST)
     @PostMapping("/withdraw")
-    public String withdraw(@RequestParam double amount, HttpSession session) {
+    public String withdraw(@RequestParam double amount, HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
             return "redirect:/";
         }
 
-        user.setBalance(user.getBalance() - amount);
+        boolean success = transactionService.withdraw(user, amount);
 
-        Transaction tx = new Transaction();
-        tx.setType("Withdraw");
-        tx.setAmount(amount);
-        tx.setUserId(user.getId());
-
-        txRepo.save(tx);
-        userService.update(user);
+        if (!success) {
+            model.addAttribute("error", "Insufficient balance!");
+            return "withdraw";
+        }
 
         return "redirect:/dashboard?type=withdraw";
     }
